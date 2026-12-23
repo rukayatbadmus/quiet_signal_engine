@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Request an audit | Rukayat Badmus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script><script src="tracker.js" defer></script></head><body>
+<header><a class="brand" href="index.html">Rukayat Badmus</a><nav>
+<a href="index.html">Home</a><a href="packages.html">Packages</a><a href="case-study.html">Case study</a><a href="audit.html" aria-current="page">Request an audit</a></nav></header><main>
+
+<section><h1>Request a Lead Leak Audit</h1>
+<p>Tell me where your enquiries come from. I'll reply with what I'd check first.</p>
+<form id="audit" novalidate>
+<label for="name">Your name</label><input id="name" name="name" autocomplete="name" required>
+<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
+<label for="site">Your website</label><input id="site" name="site" autocomplete="url">
+<label for="msg">Where do leads get lost today?</label><textarea id="msg" name="msg" rows="4"></textarea>
+<p class="note">I use these details only to reply to you.</p>
+<p><button class="btn" type="submit">Send my audit request</button></p>
+<p id="status" role="status"></p></form>
+<p>Prefer chat? <a id="wa" href="#" data-track="whatsapp_click">Message me on WhatsApp</a></p></section>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  var C=window.QSE_CONFIG||{}; var wa=document.getElementById("wa");
+  wa.href="https://wa.me/"+(C.whatsappNumber||"");
+  document.getElementById("audit").addEventListener("submit",function(e){
+    e.preventDefault(); var f=e.target, s=document.getElementById("status");
+    if(!f.name.value.trim()||!/\S+@\S+\.\S+/.test(f.email.value)){s.textContent="Please add your name and a valid email address.";return;}
+    window.QSE.identify(f.email.value.trim(),f.name.value.trim(),"audit_form",{website:f.site.value.trim(),message:f.msg.value.trim()});
+    f.reset(); s.textContent="Thanks. Your request is in, and I'll reply by email.";
+  });
+});
+</script>
+</main><footer>Built by Rukayat Badmus, GTM engineer in Ibadan, Nigeria. This site records page views only after you click Allow.</footer></body></html>
